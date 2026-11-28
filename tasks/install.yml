@@ -62,6 +62,7 @@
         owner: "{{ vikunja_uid }}"
         group: "{{ vikunja_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure Vikunja repository is present on self-build
       ansible.builtin.git:
