@@ -76,6 +76,7 @@
               {{ vikunja_container_network }}
           register: vikunja_network_deletion_result
           changed_when: vikunja_container_network in vikunja_network_deletion_result.stdout
+          failed_when: vikunja_network_deletion_result.rc != 0 and 'not found' not in vikunja_network_deletion_result.stderr
 
 - name: Check existence of Vikunja local data path
   ansible.builtin.stat:
