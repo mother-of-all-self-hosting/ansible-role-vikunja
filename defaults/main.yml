@@ -50,6 +50,7 @@ vikunja_container_image_self_build_name: "go-vikunja/vikunja:{{ vikunja_containe
 vikunja_container_image_self_build_repo: "https://github.com/go-vikunja/vikunja.git"
 vikunja_container_image_self_build_repo_version: "{{ 'v' + vikunja_version if vikunja_version != 'latest' else 'main' }}"
 vikunja_container_image_self_build_src_files_path: "{{ vikunja_base_path }}/docker-src"
+vikunja_container_image_self_build_environment_buildplatform: linux/amd64
 
 # The base container network. It will be auto-created by this role if it doesn't exist already.
 vikunja_container_network: "{{ vikunja_identifier }}"

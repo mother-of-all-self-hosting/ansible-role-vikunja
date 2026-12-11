@@ -84,6 +84,12 @@
         path: "{{ vikunja_container_image_self_build_src_files_path }}"
         pull: true
         rebuild: "{{ 'always' if vikunja_git_pull_results.changed | bool else 'never' }}"
+        args:
+          # Vikunja's Dockerfile opens with `FROM --platform=$BUILDPLATFORM`,
+          # so the build stage runs on whatever this names. Without passing it,
+          # `vikunja_container_image_self_build_environment_buildplatform`
+          # was a setting that did nothing.
+          BUILDPLATFORM: "{{ vikunja_container_image_self_build_environment_buildplatform }}"
       register: vikunja_container_image_build_result
 
 - name: Run if 'host' network is not specified to be used
