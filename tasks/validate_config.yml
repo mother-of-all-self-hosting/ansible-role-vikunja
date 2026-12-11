@@ -31,6 +31,16 @@
     - vikunja_database_type
     - vikunja_environment_variables_service_secret
 
+- name: Fail if Vikunja architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ vikunja_architecture }}`) which is not currently supported
+      {{- ' for self-building. Set `vikunja_container_image_self_build: false` to use the official image instead' if vikunja_architecture == 'arm32' else '' }}.
+  when: >-
+    vikunja_architecture not in (
+      ['amd64', 'arm64'] + ([] if vikunja_container_image_self_build | bool else ['arm32'])
+    )
+
 - name: Fail if Vikunja database type is invalid
   ansible.builtin.fail:
     msg: >-
