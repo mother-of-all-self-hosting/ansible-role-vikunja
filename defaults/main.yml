@@ -127,7 +127,6 @@ vikunja_container_labels_traefik_additional_response_headers: "{{ vikunja_contai
 vikunja_container_labels_traefik_additional_response_headers_auto: |
   {{
     {}
-    | combine ({'X-XSS-Protection': vikunja_http_header_xss_protection} if vikunja_http_header_xss_protection else {})
     | combine ({'X-Content-Type-Options': vikunja_http_header_content_type_options} if vikunja_http_header_content_type_options else {})
     | combine ({'Content-Security-Policy': vikunja_http_header_content_security_policy} if vikunja_http_header_content_security_policy else {})
     | combine ({'Permissions-Policy': vikunja_http_header_permissions_policy} if vikunja_http_header_permissions_policy else {})
@@ -161,14 +160,6 @@ vikunja_process_extra_arguments: "{{ vikunja_process_extra_arguments_auto + viku
 vikunja_process_extra_arguments_auto: []
 vikunja_process_extra_arguments_custom: []
 
-# Specifies the value of the `X-XSS-Protection` header
-# Stops pages from loading when they detect reflected cross-site scripting (XSS) attacks.
-#
-# Learn more about it is here:
-# - https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection
-# - https://portswigger.net/web-security/cross-site-scripting/reflected
-vikunja_http_header_xss_protection: "1; mode=block"
-
 # Specifies the value of the `X-Content-Type-Options` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options
 vikunja_http_header_content_type_options: nosniff
@@ -179,22 +170,11 @@ vikunja_http_header_content_security_policy: frame-ancestors 'self'
 
 # Specifies the value of the `Permissions-Policy` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy
-vikunja_http_header_permissions_policy: "{{ 'interest-cohort=()' if vikunja_floc_optout_enabled else '' }}"
+vikunja_http_header_permissions_policy: ""
 
 # Specifies the value of the `Strict-Transport-Security` header.
 # See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security
 vikunja_http_header_strict_transport_security: "max-age=31536000; includeSubDomains{{ '; preload' if vikunja_hsts_preload_enabled else '' }}"
-
-# Controls whether to send a "Permissions-Policy interest-cohort=();" header along with all responses
-#
-# Learn more about what it is here:
-# - https://www.eff.org/deeplinks/2021/03/googles-floc-terrible-idea
-# - https://paramdeo.com/blog/opting-your-website-out-of-googles-floc-network
-# - https://amifloced.org/
-#
-# Of course, a better solution is to just stop using browsers (like Chrome), which participate in such tracking practices.
-# See: `vikunja_http_header_permissions_policy`
-vikunja_floc_optout_enabled: true
 
 # Controls if HSTS preloading is enabled
 #
